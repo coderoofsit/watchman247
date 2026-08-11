@@ -15,7 +15,11 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FindAGuardRouteImport } from './routes/find-a-guard'
+import { Route as GuardPortalRouteImport } from './routes/guard-portal'
+import { Route as GuardRegisterRouteImport } from './routes/guard-register'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as GuardsGuardIdRouteImport } from './routes/guards.$guardId'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
@@ -52,9 +56,29 @@ const FindAGuardRoute = FindAGuardRouteImport.update({
   path: '/find-a-guard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuardPortalRoute = GuardPortalRouteImport.update({
+  id: '/guard-portal',
+  path: '/guard-portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuardRegisterRoute = GuardRegisterRouteImport.update({
+  id: '/guard-register',
+  path: '/guard-register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuardsGuardIdRoute = GuardsGuardIdRouteImport.update({
@@ -90,7 +114,11 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/find-a-guard': typeof FindAGuardRoute
+  '/guard-portal': typeof GuardPortalRoute
+  '/guard-register': typeof GuardRegisterRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/guards/$guardId': typeof GuardsGuardIdRoute
   '/news/$slug': typeof NewsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -104,7 +132,11 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/find-a-guard': typeof FindAGuardRoute
+  '/guard-portal': typeof GuardPortalRoute
+  '/guard-register': typeof GuardRegisterRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/guards/$guardId': typeof GuardsGuardIdRoute
   '/news/$slug': typeof NewsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -119,7 +151,11 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/find-a-guard': typeof FindAGuardRoute
+  '/guard-portal': typeof GuardPortalRoute
+  '/guard-register': typeof GuardRegisterRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
   '/guards/$guardId': typeof GuardsGuardIdRoute
   '/news/$slug': typeof NewsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -135,7 +171,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/find-a-guard'
+    | '/guard-portal'
+    | '/guard-register'
     | '/how-it-works'
+    | '/login'
+    | '/register'
     | '/guards/$guardId'
     | '/news/$slug'
     | '/services/$slug'
@@ -149,7 +189,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/find-a-guard'
+    | '/guard-portal'
+    | '/guard-register'
     | '/how-it-works'
+    | '/login'
+    | '/register'
     | '/guards/$guardId'
     | '/news/$slug'
     | '/services/$slug'
@@ -163,7 +207,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/find-a-guard'
+    | '/guard-portal'
+    | '/guard-register'
     | '/how-it-works'
+    | '/login'
+    | '/register'
     | '/guards/$guardId'
     | '/news/$slug'
     | '/services/$slug'
@@ -178,7 +226,11 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   FindAGuardRoute: typeof FindAGuardRoute
+  GuardPortalRoute: typeof GuardPortalRoute
+  GuardRegisterRoute: typeof GuardRegisterRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
   GuardsGuardIdRoute: typeof GuardsGuardIdRoute
   NewsSlugRoute: typeof NewsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
@@ -230,11 +282,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FindAGuardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guard-portal': {
+      id: '/guard-portal'
+      path: '/guard-portal'
+      fullPath: '/guard-portal'
+      preLoaderRoute: typeof GuardPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guard-register': {
+      id: '/guard-register'
+      path: '/guard-register'
+      fullPath: '/guard-register'
+      preLoaderRoute: typeof GuardRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-it-works': {
       id: '/how-it-works'
       path: '/how-it-works'
       fullPath: '/how-it-works'
       preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guards/$guardId': {
@@ -282,7 +362,11 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   FindAGuardRoute: FindAGuardRoute,
+  GuardPortalRoute: GuardPortalRoute,
+  GuardRegisterRoute: GuardRegisterRoute,
   HowItWorksRoute: HowItWorksRoute,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
   GuardsGuardIdRoute: GuardsGuardIdRoute,
   NewsSlugRoute: NewsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
