@@ -12,9 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookRouteImport } from './routes/book'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FindAGuardRouteImport } from './routes/find-a-guard'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as GuardsGuardIdRouteImport } from './routes/guards.$guardId'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
@@ -33,6 +37,16 @@ const BookRoute = BookRouteImport.update({
   path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FindAGuardRoute = FindAGuardRouteImport.update({
   id: '/find-a-guard',
   path: '/find-a-guard',
@@ -46,6 +60,16 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
 const GuardsGuardIdRoute = GuardsGuardIdRouteImport.update({
   id: '/guards/$guardId',
   path: '/guards/$guardId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -63,20 +87,28 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/find-a-guard': typeof FindAGuardRoute
   '/how-it-works': typeof HowItWorksRoute
   '/guards/$guardId': typeof GuardsGuardIdRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/news/': typeof NewsIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/find-a-guard': typeof FindAGuardRoute
   '/how-it-works': typeof HowItWorksRoute
   '/guards/$guardId': typeof GuardsGuardIdRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/news': typeof NewsIndexRoute
   '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
@@ -84,10 +116,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
   '/find-a-guard': typeof FindAGuardRoute
   '/how-it-works': typeof HowItWorksRoute
   '/guards/$guardId': typeof GuardsGuardIdRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/news/': typeof NewsIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
@@ -96,30 +132,42 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/book'
+    | '/contact'
+    | '/faq'
     | '/find-a-guard'
     | '/how-it-works'
     | '/guards/$guardId'
+    | '/news/$slug'
     | '/services/$slug'
+    | '/news/'
     | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/book'
+    | '/contact'
+    | '/faq'
     | '/find-a-guard'
     | '/how-it-works'
     | '/guards/$guardId'
+    | '/news/$slug'
     | '/services/$slug'
+    | '/news'
     | '/services'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/book'
+    | '/contact'
+    | '/faq'
     | '/find-a-guard'
     | '/how-it-works'
     | '/guards/$guardId'
+    | '/news/$slug'
     | '/services/$slug'
+    | '/news/'
     | '/services/'
   fileRoutesById: FileRoutesById
 }
@@ -127,10 +175,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BookRoute: typeof BookRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
   FindAGuardRoute: typeof FindAGuardRoute
   HowItWorksRoute: typeof HowItWorksRoute
   GuardsGuardIdRoute: typeof GuardsGuardIdRoute
+  NewsSlugRoute: typeof NewsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  NewsIndexRoute: typeof NewsIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -157,6 +209,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/find-a-guard': {
       id: '/find-a-guard'
       path: '/find-a-guard'
@@ -176,6 +242,20 @@ declare module '@tanstack/react-router' {
       path: '/guards/$guardId'
       fullPath: '/guards/$guardId'
       preLoaderRoute: typeof GuardsGuardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -199,10 +279,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BookRoute: BookRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
   FindAGuardRoute: FindAGuardRoute,
   HowItWorksRoute: HowItWorksRoute,
   GuardsGuardIdRoute: GuardsGuardIdRoute,
+  NewsSlugRoute: NewsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  NewsIndexRoute: NewsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
