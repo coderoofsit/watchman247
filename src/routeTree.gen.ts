@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BookRouteImport } from './routes/book'
+import { Route as FindAGuardRouteImport } from './routes/find-a-guard'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as GuardsGuardIdRouteImport } from './routes/guards.$guardId'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
@@ -25,9 +28,24 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindAGuardRoute = FindAGuardRouteImport.update({
+  id: '/find-a-guard',
+  path: '/find-a-guard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuardsGuardIdRoute = GuardsGuardIdRouteImport.update({
+  id: '/guards/$guardId',
+  path: '/guards/$guardId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -44,14 +62,20 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/find-a-guard': typeof FindAGuardRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/guards/$guardId': typeof GuardsGuardIdRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/find-a-guard': typeof FindAGuardRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/guards/$guardId': typeof GuardsGuardIdRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
 }
@@ -59,20 +83,42 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/find-a-guard': typeof FindAGuardRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/guards/$guardId': typeof GuardsGuardIdRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/how-it-works' | '/services/$slug' | '/services/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/book'
+    | '/find-a-guard'
+    | '/how-it-works'
+    | '/guards/$guardId'
+    | '/services/$slug'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/how-it-works' | '/services/$slug' | '/services'
+  to:
+    | '/'
+    | '/about'
+    | '/book'
+    | '/find-a-guard'
+    | '/how-it-works'
+    | '/guards/$guardId'
+    | '/services/$slug'
+    | '/services'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/book'
+    | '/find-a-guard'
     | '/how-it-works'
+    | '/guards/$guardId'
     | '/services/$slug'
     | '/services/'
   fileRoutesById: FileRoutesById
@@ -80,7 +126,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BookRoute: typeof BookRoute
+  FindAGuardRoute: typeof FindAGuardRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  GuardsGuardIdRoute: typeof GuardsGuardIdRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
@@ -101,11 +150,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-a-guard': {
+      id: '/find-a-guard'
+      path: '/find-a-guard'
+      fullPath: '/find-a-guard'
+      preLoaderRoute: typeof FindAGuardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-it-works': {
       id: '/how-it-works'
       path: '/how-it-works'
       fullPath: '/how-it-works'
       preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guards/$guardId': {
+      id: '/guards/$guardId'
+      path: '/guards/$guardId'
+      fullPath: '/guards/$guardId'
+      preLoaderRoute: typeof GuardsGuardIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -128,7 +198,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BookRoute: BookRoute,
+  FindAGuardRoute: FindAGuardRoute,
   HowItWorksRoute: HowItWorksRoute,
+  GuardsGuardIdRoute: GuardsGuardIdRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }

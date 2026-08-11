@@ -10,12 +10,12 @@ import { StarRating } from "@/components/common/StarRating";
 import { services, guards } from "@/data/mock";
 import { cn } from "@/lib/utils";
 
-type BookSearch = { service?: string; guard?: string };
+type BookSearch = { service?: string | undefined; guard?: string | undefined };
 
 export const Route = createFileRoute("/book")({
   validateSearch: (search: Record<string, unknown>): BookSearch => ({
-    service: typeof search.service === "string" ? search.service : undefined,
-    guard: typeof search.guard === "string" ? search.guard : undefined,
+    service: typeof search["service"] === "string" ? (search["service"] as string) : undefined,
+    guard: typeof search["guard"] === "string" ? (search["guard"] as string) : undefined,
   }),
   head: () => ({
     meta: [
@@ -34,8 +34,8 @@ function BookPage() {
   const search = Route.useSearch();
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
-  const [service, setService] = useState(search.service ?? services[0].slug);
-  const [guardId, setGuardId] = useState(search.guard ?? guards[0].id);
+  const [service, setService] = useState(search.service ?? services[0]!.slug);
+  const [guardId, setGuardId] = useState(search.guard ?? guards[0]!.id);
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
   const [region, setRegion] = useState("");
@@ -46,8 +46,8 @@ function BookPage() {
   const [duration, setDuration] = useState(12);
   const [method, setMethod] = useState("momo");
 
-  const guard = guards.find((g) => g.id === guardId) ?? guards[0];
-  const svc = services.find((s) => s.slug === service) ?? services[0];
+  const guard = guards.find((g) => g.id === guardId) ?? guards[0]!;
+  const svc = services.find((s) => s.slug === service) ?? services[0]!;
   const subtotal = guard.rate * duration;
   const fee = Math.round(subtotal * 0.05);
   const total = subtotal + fee;
