@@ -10,33 +10,284 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BookRouteImport } from './routes/book'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FindAGuardRouteImport } from './routes/find-a-guard'
+import { Route as GuardDashboardRouteImport } from './routes/guard-dashboard'
+import { Route as GuardPortalRouteImport } from './routes/guard-portal'
+import { Route as GuardRegisterRouteImport } from './routes/guard-register'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as GuardsGuardIdRouteImport } from './routes/guards.$guardId'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindAGuardRoute = FindAGuardRouteImport.update({
+  id: '/find-a-guard',
+  path: '/find-a-guard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuardDashboardRoute = GuardDashboardRouteImport.update({
+  id: '/guard-dashboard',
+  path: '/guard-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuardPortalRoute = GuardPortalRouteImport.update({
+  id: '/guard-portal',
+  path: '/guard-portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuardRegisterRoute = GuardRegisterRouteImport.update({
+  id: '/guard-register',
+  path: '/guard-register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuardsGuardIdRoute = GuardsGuardIdRouteImport.update({
+  id: '/guards/$guardId',
+  path: '/guards/$guardId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/find-a-guard': typeof FindAGuardRoute
+  '/guard-dashboard': typeof GuardDashboardRoute
+  '/guard-portal': typeof GuardPortalRoute
+  '/guard-register': typeof GuardRegisterRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/terms': typeof TermsRoute
+  '/guards/$guardId': typeof GuardsGuardIdRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/news/': typeof NewsIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/find-a-guard': typeof FindAGuardRoute
+  '/guard-dashboard': typeof GuardDashboardRoute
+  '/guard-portal': typeof GuardPortalRoute
+  '/guard-register': typeof GuardRegisterRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/terms': typeof TermsRoute
+  '/guards/$guardId': typeof GuardsGuardIdRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/news': typeof NewsIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/find-a-guard': typeof FindAGuardRoute
+  '/guard-dashboard': typeof GuardDashboardRoute
+  '/guard-portal': typeof GuardPortalRoute
+  '/guard-register': typeof GuardRegisterRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/terms': typeof TermsRoute
+  '/guards/$guardId': typeof GuardsGuardIdRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/news/': typeof NewsIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/find-a-guard'
+    | '/guard-dashboard'
+    | '/guard-portal'
+    | '/guard-register'
+    | '/how-it-works'
+    | '/login'
+    | '/privacy'
+    | '/register'
+    | '/terms'
+    | '/guards/$guardId'
+    | '/news/$slug'
+    | '/services/$slug'
+    | '/news/'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/find-a-guard'
+    | '/guard-dashboard'
+    | '/guard-portal'
+    | '/guard-register'
+    | '/how-it-works'
+    | '/login'
+    | '/privacy'
+    | '/register'
+    | '/terms'
+    | '/guards/$guardId'
+    | '/news/$slug'
+    | '/services/$slug'
+    | '/news'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/find-a-guard'
+    | '/guard-dashboard'
+    | '/guard-portal'
+    | '/guard-register'
+    | '/how-it-works'
+    | '/login'
+    | '/privacy'
+    | '/register'
+    | '/terms'
+    | '/guards/$guardId'
+    | '/news/$slug'
+    | '/services/$slug'
+    | '/news/'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BookRoute: typeof BookRoute
+  ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
+  FaqRoute: typeof FaqRoute
+  FindAGuardRoute: typeof FindAGuardRoute
+  GuardDashboardRoute: typeof GuardDashboardRoute
+  GuardPortalRoute: typeof GuardPortalRoute
+  GuardRegisterRoute: typeof GuardRegisterRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  LoginRoute: typeof LoginRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RegisterRoute: typeof RegisterRoute
+  TermsRoute: typeof TermsRoute
+  GuardsGuardIdRoute: typeof GuardsGuardIdRoute
+  NewsSlugRoute: typeof NewsSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
+  NewsIndexRoute: typeof NewsIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +299,164 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-a-guard': {
+      id: '/find-a-guard'
+      path: '/find-a-guard'
+      fullPath: '/find-a-guard'
+      preLoaderRoute: typeof FindAGuardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guard-dashboard': {
+      id: '/guard-dashboard'
+      path: '/guard-dashboard'
+      fullPath: '/guard-dashboard'
+      preLoaderRoute: typeof GuardDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guard-portal': {
+      id: '/guard-portal'
+      path: '/guard-portal'
+      fullPath: '/guard-portal'
+      preLoaderRoute: typeof GuardPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guard-register': {
+      id: '/guard-register'
+      path: '/guard-register'
+      fullPath: '/guard-register'
+      preLoaderRoute: typeof GuardRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guards/$guardId': {
+      id: '/guards/$guardId'
+      path: '/guards/$guardId'
+      fullPath: '/guards/$guardId'
+      preLoaderRoute: typeof GuardsGuardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BookRoute: BookRoute,
+  ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
+  FaqRoute: FaqRoute,
+  FindAGuardRoute: FindAGuardRoute,
+  GuardDashboardRoute: GuardDashboardRoute,
+  GuardPortalRoute: GuardPortalRoute,
+  GuardRegisterRoute: GuardRegisterRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  LoginRoute: LoginRoute,
+  PrivacyRoute: PrivacyRoute,
+  RegisterRoute: RegisterRoute,
+  TermsRoute: TermsRoute,
+  GuardsGuardIdRoute: GuardsGuardIdRoute,
+  NewsSlugRoute: NewsSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
+  NewsIndexRoute: NewsIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
