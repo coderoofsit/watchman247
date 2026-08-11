@@ -3,7 +3,7 @@ import { CheckCircle2, ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { services, sectorImages } from "@/data/mock";
+import { services, sectorImages, type Service } from "@/data/mock";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -38,7 +38,7 @@ const heroFor: Record<string, string> = {
 };
 
 function ServiceDetail() {
-  const { service } = Route.useLoaderData();
+  const { service } = Route.useLoaderData() as { service: Service };
 
   return (
     <SiteLayout>
