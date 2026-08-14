@@ -41,86 +41,94 @@ export function Header() {
           : "border-transparent bg-background",
       )}
     >
-      <div className="container-w flex h-[72px] items-center justify-between gap-4">
-        <Logo />
+      <div className="container-w flex h-16 items-center gap-3 sm:h-[72px] sm:gap-4">
+        <Logo compact className="shrink-0" />
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
+        <nav
+          className="hidden flex-1 items-center justify-center gap-0.5 xl:flex"
+          aria-label="Main"
+        >
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              className="group relative rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary data-[status=active]:text-primary"
+              className="group relative whitespace-nowrap rounded-md px-2.5 py-2 text-[0.8125rem] font-medium text-muted-foreground transition-colors hover:text-primary data-[status=active]:text-primary"
             >
               {item.label}
-              <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-primary transition-transform duration-200 group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
+              <span className="absolute inset-x-2.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-primary transition-transform duration-200 group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <Button variant="ghost" size="sm" asChild>
-            <Link to="/guard-portal">
-              <ShieldCheck aria-hidden="true" />
-              Guard Portal
-            </Link>
-          </Button>
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/login">
-              <LogIn aria-hidden="true" />
-              Client Login
-            </Link>
-          </Button>
-          <Button asChild>
-            <Link to="/book">
-              <CalendarCheck aria-hidden="true" />
-              Book Security
-            </Link>
-          </Button>
-        </div>
-
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="xl:hidden" aria-label="Open navigation menu">
-              {open ? <Menu aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        <div className="ml-auto flex items-center gap-2 xl:ml-0">
+          <div className="hidden items-center gap-2 lg:flex">
+            <Button variant="ghost" size="sm" className="h-9" asChild>
+              <Link to="/guard-portal">
+                <ShieldCheck aria-hidden="true" />
+                Guard Portal
+              </Link>
             </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="w-[88vw] max-w-sm p-0">
-            <SheetHeader className="border-b px-5 py-4 text-left">
-              <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <Logo />
-            </SheetHeader>
-            <div className="flex flex-col gap-1 px-3 py-4">
-              {nav.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  activeOptions={{ exact: item.to === "/" }}
-                  className="rounded-lg px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-primary-soft data-[status=active]:bg-primary-soft data-[status=active]:text-primary"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-            <div className="mt-auto flex flex-col gap-2 border-t px-5 py-5">
-              <Button asChild>
-                <Link to="/book">Book Security</Link>
+            <Button variant="outline" size="sm" className="h-9" asChild>
+              <Link to="/login">
+                <LogIn aria-hidden="true" />
+                Client Login
+              </Link>
+            </Button>
+            <Button size="sm" className="h-9" asChild>
+              <Link to="/book">
+                <CalendarCheck aria-hidden="true" />
+                Book Security
+              </Link>
+            </Button>
+          </div>
+
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-10 w-10 shrink-0 xl:hidden"
+                aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              >
+                {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
               </Button>
-              <Button variant="outline" asChild>
-                <Link to="/login">Client Login</Link>
-              </Button>
-              <Button variant="dark" asChild>
-                <Link to="/guard-portal">Guard Portal</Link>
-              </Button>
-              <Button variant="ghost" asChild>
-                <Link to="/guard-register">Become a Guard</Link>
-              </Button>
-            </div>
-          </SheetContent>
-        </Sheet>
+            </SheetTrigger>
+            <SheetContent side="right" className="flex w-[88vw] max-w-sm flex-col p-0">
+              <SheetHeader className="border-b px-5 py-4 text-left">
+                <SheetTitle className="sr-only">Navigation</SheetTitle>
+                <Logo compact />
+              </SheetHeader>
+              <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+                {nav.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    activeOptions={{ exact: item.to === "/" }}
+                    className="rounded-lg px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-primary-soft data-[status=active]:bg-primary-soft data-[status=active]:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              <div className="flex flex-col gap-2 border-t px-5 py-5">
+                <Button asChild>
+                  <Link to="/book">Book Security</Link>
+                </Button>
+                <Button variant="outline" asChild>
+                  <Link to="/login">Client Login</Link>
+                </Button>
+                <Button variant="dark" asChild>
+                  <Link to="/guard-portal">Guard Portal</Link>
+                </Button>
+                <Button variant="ghost" asChild>
+                  <Link to="/guard-register">Become a Guard</Link>
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
 }
-
-export { X };

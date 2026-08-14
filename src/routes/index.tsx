@@ -144,12 +144,8 @@ function HomePage() {
                 className="h-[420px] w-full object-cover object-top lg:h-[520px]"
               />
             </div>
-            <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-[var(--shadow-lift)] sm:left-6">
-              <LogoMark className="h-11 w-11" />
-              <div>
-                <p className="text-sm font-bold text-ink">500+ verified guards</p>
-                <StarRating value={4.8} showValue={false} />
-              </div>
+            <div className="absolute -bottom-6 left-4 rounded-2xl border bg-white p-3 shadow-[var(--shadow-lift)] sm:left-6 sm:p-4">
+              <LogoMark className="h-20 w-20 sm:h-24 sm:w-24" />
             </div>
           </div>
         </div>

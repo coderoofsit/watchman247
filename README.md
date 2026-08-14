@@ -2348,23 +2348,13 @@ The result should look polished enough to present directly to a client as the co
 
 use the given logo and in images also use teh logo in parts in webiste also us ethe logo
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/895b6a37-99f7-4148-9c47-2c5d00e24f9f).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>
-cd <repository-name>
-npm i
+cd watchman247-platform
+npm install
 npm run dev
 ```
+
+The dev server runs at [http://localhost:8080](http://localhost:8080).

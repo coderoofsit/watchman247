@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
-import { LogoMark } from "@/components/brand/Logo";
+import { Logo } from "@/components/brand/Logo";
 
 const columns = [
   {
@@ -54,12 +54,7 @@ export function Footer() {
       <div className="container-w py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2.6fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <LogoMark className="h-14 w-14" />
-              <span className="font-display text-xl font-extrabold tracking-tight">
-                WATCHMAN<span className="text-gold">247</span>
-              </span>
-            </div>
+            <Logo variant="dark" compact />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-background/60">
               Your 21st Century Smart Security Guard. Verified security professionals for homes,
               businesses, events and organisations.
